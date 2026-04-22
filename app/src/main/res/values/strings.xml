@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GPS MQTT Tracker</string>
+
+    <string name="mqtt_broker_label">Broker URI</string>
+    <string name="mqtt_broker_hint">tcp://broker.example.com:1883</string>
+    <string name="mqtt_port_label">Port</string>
+    <string name="mqtt_port_default">1883</string>
+    <string name="mqtt_topic_label">Topic</string>
+    <string name="mqtt_topic_hint">gps/track</string>
+    <string name="mqtt_username_label">Username (optional)</string>
+    <string name="mqtt_password_label">Password (optional)</string>
+    <string name="mqtt_interval_label">Polling interval (seconds)</string>
+    <string name="mqtt_interval_default">5</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_start">Start Tracking</string>
+    <string name="btn_stop">Stop Tracking</string>
+    <string name="status_stopped">Not tracking</string>
+    <string name="status_tracking">Tracking — %s</string>
+    <string name="status_last_fix">Last fix: %s</string>
+
+    <string name="notification_channel_id">gps_tracker_channel</string>
+    <string name="notification_channel_name">GPS Tracker</string>
+    <string name="notification_channel_desc">Shows GPS tracking status</string>
+    <string name="notification_title">GPS MQTT Tracker</string>
+    <string name="notification_text">Tracking location…</string>
+</resources>

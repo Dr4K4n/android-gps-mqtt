@@ -1,0 +1,43 @@
+# Built application packages
+*.apk
+*.aar
+*.ap_
+*.aab
+
+# Built outputs
+app/build/
+out/
+
+# Local configuration file (sdk path, etc)
+local.properties
+
+# Gradle
+.gradle/
+gradlew.bat
+gradle-wrapper.jar
+
+# IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Kotlin
+*.kotlin
+
+# Android Studio capture folder
+captures/
+*.png
+
+# Log Files
+*.log
+
+# Android Profiling
+*.hprof
+
+# Android Build Config
+local.defaults.properties
+
+# Android Test build outputs
+androidTest/build/
+test/build/
