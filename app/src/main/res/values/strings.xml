@@ -35,4 +35,14 @@
     <string name="status_sent">Sent</string>
     <string name="status_error">Error</string>
     <string name="accuracy">Accuracy</string>
+
+    <!-- Dark Mode Settings -->
+    <string name="appearance_section">Appearance</string>
+    <string name="dark_mode_label">Dark Mode</string>
+    <string name="dark_mode_system">System Default</string>
+    <string name="dark_mode_off">Off (Light)</string>
+    <string name="dark_mode_on">On (Dark)</string>
+    <string name="dark_mode_summary_system">Follow system settings</string>
+    <string name="dark_mode_summary_off">Always use light theme</string>
+    <string name="dark_mode_summary_on">Always use dark theme</string>
 </resources>

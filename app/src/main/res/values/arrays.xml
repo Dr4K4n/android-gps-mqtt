@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark Mode Options -->
+    <string-array name="dark_mode_entries">
+        <item>System Default</item>
+        <item>Off (Light)</item>
+        <item>On (Dark)</item>
+    </string-array>
+
+    <string-array name="dark_mode_values">
+        <item>system</item>
+        <item>off</item>
+        <item>on</item>
+    </string-array>
+</resources>

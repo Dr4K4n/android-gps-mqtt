@@ -213,4 +213,133 @@ public class SettingsRepositoryTest {
         repository.saveSettings(maxMqttSettings);
         assertEquals(3600, repository.loadSettings().getMqttCheckIntervalSeconds());
     }
+
+    // Dark Mode Tests
+
+    @Test
+    public void testDarkModeDefaultIsSystem() {
+        assertEquals(SettingsRepository.DARK_MODE_SYSTEM, SettingsRepository.DARK_MODE_DEFAULT);
+    }
+
+    @Test
+    public void testDarkModeConstantsExist() {
+        // Verify all dark mode constants are defined
+        assertEquals("system", SettingsRepository.DARK_MODE_SYSTEM);
+        assertEquals("off", SettingsRepository.DARK_MODE_OFF);
+        assertEquals("on", SettingsRepository.DARK_MODE_ON);
+    }
+
+    @Test
+    public void testLoadDefaultDarkModePreference() {
+        // When no dark mode preference is saved, should return system default
+        String darkMode = repository.getDarkModePreference();
+        assertEquals(SettingsRepository.DARK_MODE_SYSTEM, darkMode);
+    }
+
+    @Test
+    public void testSaveAndLoadDarkModeSystem() {
+        repository.saveDarkModePreference(SettingsRepository.DARK_MODE_SYSTEM);
+        assertEquals(SettingsRepository.DARK_MODE_SYSTEM, repository.getDarkModePreference());
+    }
+
+    @Test
+    public void testSaveAndLoadDarkModeOff() {
+        repository.saveDarkModePreference(SettingsRepository.DARK_MODE_OFF);
+        assertEquals(SettingsRepository.DARK_MODE_OFF, repository.getDarkModePreference());
+    }
+
+    @Test
+    public void testSaveAndLoadDarkModeOn() {
+        repository.saveDarkModePreference(SettingsRepository.DARK_MODE_ON);
+        assertEquals(SettingsRepository.DARK_MODE_ON, repository.getDarkModePreference());
+    }
+
+    @Test
+    public void testDarkModePreferencePersistsAfterReload() {
+        // Save dark mode preference
+        repository.saveDarkModePreference(SettingsRepository.DARK_MODE_ON);
+        
+        // Create new repository instance (simulating app restart)
+        SettingsRepository newRepository = new SettingsRepository(context);
+        
+        // Verify preference persists
+        assertEquals(SettingsRepository.DARK_MODE_ON, newRepository.getDarkModePreference());
+    }
+
+    @Test
+    public void testDarkModePreferenceIndependentOfMqttSettings() {
+        // Save MQTT settings
+        MqttSettings mqttSettings = new MqttSettings("broker.com", 1883, "topic", "user", "pass");
+        repository.saveSettings(mqttSettings);
+        
+        // Save dark mode preference
+        repository.saveDarkModePreference(SettingsRepository.DARK_MODE_OFF);
+        
+        // Verify both are persisted correctly
+        MqttSettings loadedSettings = repository.loadSettings();
+        assertEquals("broker.com", loadedSettings.getHost());
+        assertEquals(SettingsRepository.DARK_MODE_OFF, repository.getDarkModePreference());
+    }
+
+    @Test
+    public void testDarkModePreferenceCanChange() {
+        // Start with default
+        assertEquals(SettingsRepository.DARK_MODE_SYSTEM, repository.getDarkModePreference());
+        
+        // Change to dark mode on
+        repository.saveDarkModePreference(SettingsRepository.DARK_MODE_ON);
+        assertEquals(SettingsRepository.DARK_MODE_ON, repository.getDarkModePreference());
+        
+        // Change to dark mode off
+        repository.saveDarkModePreference(SettingsRepository.DARK_MODE_OFF);
+        assertEquals(SettingsRepository.DARK_MODE_OFF, repository.getDarkModePreference());
+        
+        // Change back to system
+        repository.saveDarkModePreference(SettingsRepository.DARK_MODE_SYSTEM);
+        assertEquals(SettingsRepository.DARK_MODE_SYSTEM, repository.getDarkModePreference());
+    }
+
+    @Test
+    public void testDarkModePreferenceWithEmptyString() {
+        // Save empty string (edge case)
+        repository.saveDarkModePreference("");
+        
+        // Should return empty string, not default
+        assertEquals("", repository.getDarkModePreference());
+    }
+
+    @Test
+    public void testDarkModePreferenceAfterClearPreferences() {
+        // Save dark mode preference
+        repository.saveDarkModePreference(SettingsRepository.DARK_MODE_ON);
+        assertEquals(SettingsRepository.DARK_MODE_ON, repository.getDarkModePreference());
+        
+        // Clear all preferences
+        context.getSharedPreferences("app_settings", Context.MODE_PRIVATE)
+            .edit().clear().apply();
+        
+        // Create new repository
+        SettingsRepository newRepository = new SettingsRepository(context);
+        
+        // Should return default
+        assertEquals(SettingsRepository.DARK_MODE_SYSTEM, newRepository.getDarkModePreference());
+    }
+
+    @Test
+    public void testDarkModeAndMqttSettingsSavedTogether() {
+        // Save MQTT settings
+        MqttSettings settings = new MqttSettings("dark.broker.com", 8883, "dark/topic", "darkuser", "darkpass");
+        settings.setGpsIntervalSeconds(10);
+        settings.setMqttCheckIntervalSeconds(60);
+        repository.saveSettings(settings);
+        
+        // Save dark mode preference
+        repository.saveDarkModePreference(SettingsRepository.DARK_MODE_ON);
+        
+        // Verify both
+        MqttSettings loadedSettings = repository.loadSettings();
+        assertEquals("dark.broker.com", loadedSettings.getHost());
+        assertEquals(8883, loadedSettings.getPort());
+        assertEquals(SettingsRepository.DARK_MODE_ON, repository.getDarkModePreference());
+    }
 }

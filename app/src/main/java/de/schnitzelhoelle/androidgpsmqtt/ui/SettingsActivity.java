@@ -1,12 +1,18 @@
 package de.schnitzelhoelle.androidgpsmqtt.ui;
 
 import android.app.Activity;
+import android.content.SharedPreferences;
+import android.content.res.Configuration;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -38,6 +44,10 @@ public class SettingsActivity extends Activity implements View.OnClickListener {
     private Button btnTest;
     private TextView tvConnectionStatus;
 
+    // Dark Mode Settings
+    private Spinner spinnerDarkMode;
+    private TextView tvDarkModeSummary;
+
     private SettingsRepository settingsRepository;
     private boolean isTesting = false;
 
@@ -67,6 +77,59 @@ public class SettingsActivity extends Activity implements View.OnClickListener {
         btnSave = findViewById(R.id.btnSaveSettings);
         btnTest = findViewById(R.id.btnTestConnection);
         tvConnectionStatus = findViewById(R.id.tvConnectionStatus);
+        
+        // Dark Mode Settings
+        spinnerDarkMode = findViewById(R.id.spinnerDarkMode);
+        tvDarkModeSummary = findViewById(R.id.tvDarkModeSummary);
+        setupDarkModeSpinner();
+    }
+
+    /**
+     * Setup the dark mode spinner with adapter and listener.
+     */
+    private void setupDarkModeSpinner() {
+        // Create ArrayAdapter for dark mode options
+        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this,
+                R.array.dark_mode_entries, android.R.layout.simple_spinner_item);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerDarkMode.setAdapter(adapter);
+
+        // Set OnItemSelectedListener
+        spinnerDarkMode.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                String[] values = getResources().getStringArray(R.array.dark_mode_values);
+                String selectedValue = values[position];
+                updateDarkModeSummary(selectedValue);
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+                // Do nothing
+            }
+        });
+    }
+
+    /**
+     * Update the dark mode summary text based on selection.
+     */
+    private void updateDarkModeSummary(String value) {
+        int summaryResId;
+        switch (value) {
+            case SettingsRepository.DARK_MODE_SYSTEM:
+                summaryResId = R.string.dark_mode_summary_system;
+                break;
+            case SettingsRepository.DARK_MODE_OFF:
+                summaryResId = R.string.dark_mode_summary_off;
+                break;
+            case SettingsRepository.DARK_MODE_ON:
+                summaryResId = R.string.dark_mode_summary_on;
+                break;
+            default:
+                summaryResId = R.string.dark_mode_summary_system;
+                break;
+        }
+        tvDarkModeSummary.setText(summaryResId);
     }
 
     private void loadSettings() {
@@ -78,6 +141,19 @@ public class SettingsActivity extends Activity implements View.OnClickListener {
         etTopic.setText(settings.getTopic());
         etUsername.setText(settings.getUsername());
         etPassword.setText(settings.getPassword());
+
+        // Load dark mode preference
+        String darkMode = settingsRepository.getDarkModePreference();
+        String[] values = getResources().getStringArray(R.array.dark_mode_values);
+        int position = 0; // Default to system
+        for (int i = 0; i < values.length; i++) {
+            if (values[i].equals(darkMode)) {
+                position = i;
+                break;
+            }
+        }
+        spinnerDarkMode.setSelection(position);
+        updateDarkModeSummary(darkMode);
     }
 
     private void setupClickListeners() {
@@ -162,11 +238,18 @@ public class SettingsActivity extends Activity implements View.OnClickListener {
         String username = etUsername.getText().toString().trim();
         String password = etPassword.getText().toString().trim();
 
+        // Get dark mode preference
+        String[] values = getResources().getStringArray(R.array.dark_mode_values);
+        String darkMode = values[spinnerDarkMode.getSelectedItemPosition()];
+
         // Save settings
         MqttSettings settings = new MqttSettings(host, port, topic, username, password);
         settings.setGpsIntervalSeconds(gpsInterval);
         settings.setMqttCheckIntervalSeconds(mqttInterval);
         settingsRepository.saveSettings(settings);
+        
+        // Save dark mode preference
+        settingsRepository.saveDarkModePreference(darkMode);
 
         Toast.makeText(this, "Settings saved successfully", Toast.LENGTH_SHORT).show();
         finish();

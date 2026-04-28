@@ -9,6 +9,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.ServiceConnection;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.IBinder;
@@ -26,6 +27,7 @@ import androidx.core.content.ContextCompat;
 import de.schnitzelhoelle.androidgpsmqtt.R;
 import de.schnitzelhoelle.androidgpsmqtt.adapter.LocationRecordAdapter;
 import de.schnitzelhoelle.androidgpsmqtt.db.LocationDatabaseHelper;
+import de.schnitzelhoelle.androidgpsmqtt.db.SettingsRepository;
 import de.schnitzelhoelle.androidgpsmqtt.model.LocationRecord;
 import de.schnitzelhoelle.androidgpsmqtt.service.LocationService;
 
@@ -69,8 +71,11 @@ public class MainActivity extends Activity implements
     // Permission tracking
     private boolean permissionsGranted = false;
 
+    // Settings repository for dark mode
+    private SettingsRepository settingsRepository;
+
     // BroadcastReceiver to listen for location saved events
-    private final BroadcastReceiver locationSavedReceiver = new BroadcastReceiver() {
+    private BroadcastReceiver locationSavedReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
             if ("de.schnitzelhoelle.androidgpsmqtt.LOCATION_SAVED".equals(intent.getAction())) {
@@ -80,7 +85,7 @@ public class MainActivity extends Activity implements
     };
 
     // BroadcastReceiver to listen for records sent events
-    private final BroadcastReceiver recordsSentReceiver = new BroadcastReceiver() {
+    private BroadcastReceiver recordsSentReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
             if ("de.schnitzelhoelle.androidgpsmqtt.RECORDS_SENT".equals(intent.getAction())) {
@@ -93,7 +98,7 @@ public class MainActivity extends Activity implements
         }
     };
 
-    private final ServiceConnection locationServiceConnection = new ServiceConnection() {
+    private ServiceConnection locationServiceConnection = new ServiceConnection() {
         @Override
         public void onServiceConnected(ComponentName name, IBinder service) {
             LocationService.LocalBinder binder = (LocationService.LocalBinder) service;
@@ -111,15 +116,61 @@ public class MainActivity extends Activity implements
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // Apply dark mode theme before super.onCreate()
+        applyDarkModeTheme();
+        
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
         initViews();
         databaseHelper = new LocationDatabaseHelper(this);
+        settingsRepository = new SettingsRepository(this);
         setupAdapter();
         setupClickListeners();
         setupListView();
         checkPermissions();
+    }
+
+    /**
+     * Apply dark mode theme based on user preference and system settings.
+     */
+    private void applyDarkModeTheme() {
+        // Get user's dark mode preference
+        String darkModePreference = getDarkModePreference();
+        boolean isDarkMode = false;
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            // Android 10+ (API 29+) - can use system dark mode
+            if (SettingsRepository.DARK_MODE_ON.equals(darkModePreference)) {
+                isDarkMode = true;
+            } else if (SettingsRepository.DARK_MODE_OFF.equals(darkModePreference)) {
+                isDarkMode = false;
+            } else {
+                // System default - check if system is in dark mode
+                int nightModeFlags = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
+                isDarkMode = nightModeFlags == Configuration.UI_MODE_NIGHT_YES;
+            }
+        } else {
+            // Android 9 and below - only manual dark mode
+            isDarkMode = SettingsRepository.DARK_MODE_ON.equals(darkModePreference);
+        }
+
+        // Apply dark theme if needed
+        if (isDarkMode) {
+            setTheme(R.style.AppTheme_Dark);
+        }
+    }
+
+    /**
+     * Get the user's dark mode preference from saved settings.
+     */
+    private String getDarkModePreference() {
+        try {
+            SettingsRepository repo = new SettingsRepository(this);
+            return repo.getDarkModePreference();
+        } catch (Exception e) {
+            return SettingsRepository.DARK_MODE_DEFAULT;
+        }
     }
 
     private void initViews() {

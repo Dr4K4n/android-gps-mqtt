@@ -11,6 +11,7 @@ import de.schnitzelhoelle.androidgpsmqtt.model.MqttSettings;
  */
 public class SettingsRepository {
 
+    // Settings keys
     private static final String PREFS_NAME = "app_settings";
     private static final String KEY_HOST = "mqtt_host";
     private static final String KEY_PORT = "mqtt_port";
@@ -19,6 +20,13 @@ public class SettingsRepository {
     private static final String KEY_PASSWORD = "mqtt_password";
     private static final String KEY_GPS_INTERVAL = "gps_interval_seconds";
     private static final String KEY_MQTT_INTERVAL = "mqtt_check_interval_seconds";
+    private static final String KEY_DARK_MODE = "dark_mode_preference";
+
+    // Dark mode constants
+    public static final String DARK_MODE_SYSTEM = "system";
+    public static final String DARK_MODE_OFF = "off";
+    public static final String DARK_MODE_ON = "on";
+    public static final String DARK_MODE_DEFAULT = DARK_MODE_SYSTEM;
 
     private SharedPreferences prefs;
 
@@ -61,5 +69,22 @@ public class SettingsRepository {
      */
     public boolean hasSettings() {
         return prefs.contains(KEY_HOST);
+    }
+
+    /**
+     * Save dark mode preference.
+     */
+    public void saveDarkModePreference(String darkMode) {
+        SharedPreferences.Editor editor = prefs.edit();
+        editor.putString(KEY_DARK_MODE, darkMode);
+        editor.apply();
+    }
+
+    /**
+     * Load dark mode preference.
+     * Returns "system" by default.
+     */
+    public String getDarkModePreference() {
+        return prefs.getString(KEY_DARK_MODE, DARK_MODE_DEFAULT);
     }
 }

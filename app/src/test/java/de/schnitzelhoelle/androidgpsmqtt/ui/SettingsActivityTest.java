@@ -130,4 +130,160 @@ public class SettingsActivityTest {
             fail("Error checking fields: " + e.getMessage());
         }
     }
+
+    // Dark Mode UI Tests
+
+    @Test
+    public void testDarkModeSpinnerViewExists() {
+        // Verify dark mode spinner view exists
+        try {
+            int spinnerId = de.schnitzelhoelle.androidgpsmqtt.R.id.spinnerDarkMode;
+            assertTrue(spinnerId > 0);
+        } catch (Exception e) {
+            fail("Dark mode spinner resource not found: " + e.getMessage());
+        }
+    }
+
+    @Test
+    public void testDarkModeSummaryTextViewExists() {
+        // Verify dark mode summary text view exists
+        try {
+            int summaryId = de.schnitzelhoelle.androidgpsmqtt.R.id.tvDarkModeSummary;
+            assertTrue(summaryId > 0);
+        } catch (Exception e) {
+            fail("Dark mode summary text view resource not found: " + e.getMessage());
+        }
+    }
+
+    @Test
+    public void testDarkModeStringResourcesExist() {
+        // Verify all dark mode string resources exist
+        try {
+            int appearanceSection = de.schnitzelhoelle.androidgpsmqtt.R.string.appearance_section;
+            int darkModeLabel = de.schnitzelhoelle.androidgpsmqtt.R.string.dark_mode_label;
+            int darkModeSystem = de.schnitzelhoelle.androidgpsmqtt.R.string.dark_mode_system;
+            int darkModeOff = de.schnitzelhoelle.androidgpsmqtt.R.string.dark_mode_off;
+            int darkModeOn = de.schnitzelhoelle.androidgpsmqtt.R.string.dark_mode_on;
+            int darkModeSummarySystem = de.schnitzelhoelle.androidgpsmqtt.R.string.dark_mode_summary_system;
+            int darkModeSummaryOff = de.schnitzelhoelle.androidgpsmqtt.R.string.dark_mode_summary_off;
+            int darkModeSummaryOn = de.schnitzelhoelle.androidgpsmqtt.R.string.dark_mode_summary_on;
+            
+            assertTrue(appearanceSection > 0);
+            assertTrue(darkModeLabel > 0);
+            assertTrue(darkModeSystem > 0);
+            assertTrue(darkModeOff > 0);
+            assertTrue(darkModeOn > 0);
+            assertTrue(darkModeSummarySystem > 0);
+            assertTrue(darkModeSummaryOff > 0);
+            assertTrue(darkModeSummaryOn > 0);
+        } catch (Exception e) {
+            fail("Dark mode string resources not found: " + e.getMessage());
+        }
+    }
+
+    @Test
+    public void testDarkModeArrayResourcesExist() {
+        // Verify dark mode array resources exist
+        try {
+            int entriesId = de.schnitzelhoelle.androidgpsmqtt.R.array.dark_mode_entries;
+            int valuesId = de.schnitzelhoelle.androidgpsmqtt.R.array.dark_mode_values;
+            
+            assertTrue(entriesId > 0);
+            assertTrue(valuesId > 0);
+        } catch (Exception e) {
+            fail("Dark mode array resources not found: " + e.getMessage());
+        }
+    }
+
+    @Test
+    public void testDarkModeSpinnerFieldExistsInActivity() {
+        // Verify SettingsActivity has spinnerDarkMode field
+        try {
+            java.lang.reflect.Field[] fields = SettingsActivity.class.getDeclaredFields();
+            boolean hasSpinnerField = false;
+            for (java.lang.reflect.Field f : fields) {
+                if (f.getName().equals("spinnerDarkMode")) {
+                    hasSpinnerField = true;
+                    break;
+                }
+            }
+            assertTrue("spinnerDarkMode field should exist", hasSpinnerField);
+        } catch (Exception e) {
+            fail("Error checking fields: " + e.getMessage());
+        }
+    }
+
+    @Test
+    public void testDarkModeSummaryFieldExistsInActivity() {
+        // Verify SettingsActivity has tvDarkModeSummary field
+        try {
+            java.lang.reflect.Field[] fields = SettingsActivity.class.getDeclaredFields();
+            boolean hasSummaryField = false;
+            for (java.lang.reflect.Field f : fields) {
+                if (f.getName().equals("tvDarkModeSummary")) {
+                    hasSummaryField = true;
+                    break;
+                }
+            }
+            assertTrue("tvDarkModeSummary field should exist", hasSummaryField);
+        } catch (Exception e) {
+            fail("Error checking fields: " + e.getMessage());
+        }
+    }
+
+    @Test
+    public void testDarkModeSpinnerMethodExists() {
+        // Verify SettingsActivity has setupDarkModeSpinner method
+        try {
+            SettingsActivity.class.getDeclaredMethod("setupDarkModeSpinner");
+            assertTrue(true);
+        } catch (NoSuchMethodException e) {
+            fail("setupDarkModeSpinner method not found");
+        }
+    }
+
+    @Test
+    public void testDarkModeSummaryMethodExists() {
+        // Verify SettingsActivity has updateDarkModeSummary method
+        try {
+            SettingsActivity.class.getDeclaredMethod("updateDarkModeSummary", String.class);
+            assertTrue(true);
+        } catch (NoSuchMethodException e) {
+            fail("updateDarkModeSummary method not found");
+        }
+    }
+
+    @Test
+    public void testDarkModeSpinnerIsSpinnerType() {
+        // Verify spinnerDarkMode field is of type Spinner
+        try {
+            java.lang.reflect.Field[] fields = SettingsActivity.class.getDeclaredFields();
+            for (java.lang.reflect.Field f : fields) {
+                if (f.getName().equals("spinnerDarkMode")) {
+                    assertEquals(android.widget.Spinner.class, f.getType());
+                    return;
+                }
+            }
+            fail("spinnerDarkMode field not found");
+        } catch (Exception e) {
+            fail("Error checking spinner type: " + e.getMessage());
+        }
+    }
+
+    @Test
+    public void testDarkModeSummaryIsTextViewType() {
+        // Verify tvDarkModeSummary field is of type TextView
+        try {
+            java.lang.reflect.Field[] fields = SettingsActivity.class.getDeclaredFields();
+            for (java.lang.reflect.Field f : fields) {
+                if (f.getName().equals("tvDarkModeSummary")) {
+                    assertEquals(android.widget.TextView.class, f.getType());
+                    return;
+                }
+            }
+            fail("tvDarkModeSummary field not found");
+        } catch (Exception e) {
+            fail("Error checking summary type: " + e.getMessage());
+        }
+    }
 }
