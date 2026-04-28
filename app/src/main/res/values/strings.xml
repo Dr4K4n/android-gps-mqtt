@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Location Tracker</string>
+    <string name="app_name">GPS MQTT Tracker</string>
     <string name="settings_title">MQTT Settings</string>
     <string name="mqtt_host_label">MQTT Broker Host</string>
     <string name="mqtt_host_hint">e.g., broker.example.com</string>
