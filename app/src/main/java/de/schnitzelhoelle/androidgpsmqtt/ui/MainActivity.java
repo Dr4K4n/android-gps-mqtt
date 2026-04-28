@@ -70,7 +70,7 @@ public class MainActivity extends Activity implements
     private boolean permissionsGranted = false;
 
     // BroadcastReceiver to listen for location saved events
-    private BroadcastReceiver locationSavedReceiver = new BroadcastReceiver() {
+    private final BroadcastReceiver locationSavedReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
             if ("de.schnitzelhoelle.androidgpsmqtt.LOCATION_SAVED".equals(intent.getAction())) {
@@ -80,7 +80,7 @@ public class MainActivity extends Activity implements
     };
 
     // BroadcastReceiver to listen for records sent events
-    private BroadcastReceiver recordsSentReceiver = new BroadcastReceiver() {
+    private final BroadcastReceiver recordsSentReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
             if ("de.schnitzelhoelle.androidgpsmqtt.RECORDS_SENT".equals(intent.getAction())) {
@@ -93,7 +93,7 @@ public class MainActivity extends Activity implements
         }
     };
 
-    private ServiceConnection locationServiceConnection = new ServiceConnection() {
+    private final ServiceConnection locationServiceConnection = new ServiceConnection() {
         @Override
         public void onServiceConnected(ComponentName name, IBinder service) {
             LocationService.LocalBinder binder = (LocationService.LocalBinder) service;
