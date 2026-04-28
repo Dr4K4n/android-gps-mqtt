@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="android:Theme.Holo.Light.DarkActionBar">
+        <item name="android:colorPrimary">@color/primary</item>
+        <item name="android:colorPrimaryDark">@color/primary_dark</item>
+        <item name="android:colorAccent">@color/accent</item>
+    </style>
+
+    <style name="RecordItem">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:padding">8dp</item>
+        <item name="android:background">@android:drawable/list_selector_background</item>
+    </style>
+
+    <style name="StatusSent">
+        <item name="android:textColor">@color/sent_color</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="StatusPending">
+        <item name="android:textColor">@color/pending_color</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="StatusError">
+        <item name="android:textColor">@color/error_color</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

@@ -5,6 +5,45 @@
     android:orientation="vertical"
     android:padding="16dp">
 
+    <!-- Permission Warning Box -->
+    <LinearLayout
+        android:id="@+id/llPermissionWarning"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#FF5252"
+        android:padding="12dp"
+        android:visibility="gone"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="⚠️ PERMISSIONS REQUIRED"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:paddingBottom="4dp" />
+
+        <TextView
+            android:id="@+id/tvMissingPermissions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Location permissions are required for GPS tracking"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:paddingBottom="8dp" />
+
+        <Button
+            android:id="@+id/btnGrantPermissions"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Grant Permissions"
+            android:backgroundTint="#FFFFFF"
+            android:textColor="#FF5252"
+            android:layout_gravity="end" />
+    </LinearLayout>
+
     <!-- Header -->
     <TextView
         android:layout_width="match_parent"
